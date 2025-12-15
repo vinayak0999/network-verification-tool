@@ -18,62 +18,34 @@ export default function App() {
 
         {/* Content */}
         <div className="relative h-screen flex flex-col items-center justify-center px-4 animate-fade-in">
-          <div className="text-center space-y-8 max-w-3xl">
+          <div className="text-center space-y-12">
             {/* Colorful Icon */}
-            <div className="flex justify-center mb-6">
+            <div className="flex justify-center mb-12">
               <div className="relative">
-                <div className="w-32 h-32 bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 rounded-3xl flex items-center justify-center shadow-2xl shadow-blue-500/50 animate-slide-up transform hover:scale-110 transition-transform">
-                  <svg className="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-40 h-40 bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 rounded-3xl flex items-center justify-center shadow-2xl shadow-blue-500/50 animate-slide-up transform hover:scale-110 transition-transform">
+                  <svg className="w-20 h-20 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
-                <div className="absolute -inset-3 bg-gradient-to-br from-cyan-400 to-purple-600 rounded-3xl blur-xl opacity-60 animate-pulse-slow"></div>
+                <div className="absolute -inset-4 bg-gradient-to-br from-cyan-400 to-purple-600 rounded-3xl blur-2xl opacity-60 animate-pulse-slow"></div>
               </div>
             </div>
 
-            {/* Title with Bold Colors */}
-            <h1 className="text-6xl md:text-8xl font-black text-white leading-tight animate-slide-up drop-shadow-2xl">
-              Network Verification Tool
-            </h1>
-
-            {/* Subtitle with Bright Background */}
-            <div className="bg-white/20 backdrop-blur-md border-2 border-white/40 rounded-2xl p-6 animate-slide-up shadow-2xl" style={{ animationDelay: '0.1s' }}>
-              <p className="text-2xl md:text-3xl text-white font-bold">
-                🚀 Test Google Drive Video Playback
-              </p>
-              <p className="text-lg text-white/90 mt-2">
-                Verify your network connectivity instantly
-              </p>
-            </div>
-
-            {/* Colorful CTA Button */}
-            <div className="pt-6 animate-slide-up" style={{ animationDelay: '0.2s' }}>
+            {/* Only the Button */}
+            <div className="animate-slide-up">
               <button
                 onClick={() => setStarted(true)}
-                className="group relative px-12 py-6 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 text-white text-2xl font-black rounded-2xl shadow-2xl shadow-blue-500/50 hover:shadow-cyan-400/70 transition-all duration-300 hover:scale-110 overflow-hidden border-4 border-white/30"
+                className="group relative px-16 py-8 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 text-white text-3xl font-black rounded-3xl shadow-2xl shadow-blue-500/50 hover:shadow-cyan-400/70 transition-all duration-300 hover:scale-110 overflow-hidden border-4 border-white/30"
               >
-                <span className="relative z-10 flex items-center gap-3">
+                <span className="relative z-10 flex items-center gap-4">
                   ▶ START VIDEO TEST
-                  <svg className="w-8 h-8 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-10 h-10 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                   </svg>
                 </span>
                 <div className="absolute inset-0 bg-gradient-to-r from-pink-500 to-orange-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </button>
-            </div>
-
-            {/* Colorful Feature Badges */}
-            <div className="flex flex-wrap justify-center gap-4 pt-6 animate-slide-up" style={{ animationDelay: '0.3s' }}>
-              <div className="px-6 py-3 bg-green-400 rounded-full text-gray-900 text-base font-bold shadow-lg">
-                ✓ No Installation
-              </div>
-              <div className="px-6 py-3 bg-yellow-400 rounded-full text-gray-900 text-base font-bold shadow-lg">
-                ✓ Instant Results
-              </div>
-              <div className="px-6 py-3 bg-orange-400 rounded-full text-gray-900 text-base font-bold shadow-lg">
-                ✓ Network Check
-              </div>
             </div>
           </div>
         </div>
@@ -95,9 +67,9 @@ export default function App() {
         <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4 bg-white/10 backdrop-blur-md rounded-2xl p-6 border-2 border-white/30 shadow-2xl">
           <div>
             <h2 className="text-5xl font-black text-white mb-2 drop-shadow-lg">
-              🎬 Network Video Test
+              🎬
             </h2>
-            <p className="text-white/90 text-lg font-semibold">Split-screen playback • {TEST_DATA.length} sources</p>
+            <p className="text-white/90 text-lg font-semibold"> • {TEST_DATA.length} sources</p>
           </div>
           <button
             onClick={() => setStarted(false)}
@@ -120,16 +92,6 @@ export default function App() {
               <VideoPlayer src={item.url} title={item.prompt} />
             </div>
           ))}
-        </div>
-
-        {/* Footer Info with Vibrant Colors */}
-        <div className="mt-6 text-center">
-          <div className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full text-gray-900 font-bold text-lg shadow-xl">
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            ⚡ If videos fail to load, your network may be blocking Google Drive
-          </div>
         </div>
       </div>
     </div>
